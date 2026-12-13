@@ -1,8 +1,10 @@
 # 💼 HireMe Agent — Autonomous AI Career & Job-Hunting Assistant
 
+[![Live App](https://img.shields.io/badge/Live%20Demo-Streamlit%20Cloud-2563EB?style=flat&logo=streamlit&logoColor=white)](https://hireme-agent-akhzrjhnks3e4svykhwtrc.streamlit.app/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.40%2B-FF4B4B?style=flat&logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![Groq Fast Inference](https://img.shields.io/badge/Groq-Llama%203.3%20%2F%20GPT--OSS-F55036?style=flat&logo=groq&logoColor=white)](https://groq.com/)
+[![Groq Fast Inference](https://img.shields.io/badge/Groq-GPT--OSS%2020B%20%2F%20120B-F55036?style=flat&logo=groq&logoColor=white)](https://groq.com/)
+[![Google Gemini Fallback](https://img.shields.io/badge/Backup%20LLM-Gemini%20Flash-4285F4?style=flat&logo=google&logoColor=white)](https://aistudio.google.com/)
 [![Adzuna Jobs API](https://img.shields.io/badge/API-Adzuna%20Jobs-00C49F?style=flat)](https://developer.adzuna.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -10,10 +12,29 @@
 
 ---
 
-## 🚀 Live Demo & Workflow
+## 🚀 Live Demo & Links
 
-- **Live Application:** [HireMe Agent on Streamlit Cloud](https://hireme-agent-akhzrjhnks3e4svykhwtrc.streamlit.app/)
-- **Repository:** [github.com/AmirSaad1417/hireme-agent](https://github.com/AmirSaad1417/hireme-agent)
+- **Live Application:** [https://hireme-agent-akhzrjhnks3e4svykhwtrc.streamlit.app/](https://hireme-agent-akhzrjhnks3e4svykhwtrc.streamlit.app/)
+- **GitHub Repository:** [https://github.com/AmirSaad1417/hireme-agent](https://github.com/AmirSaad1417/hireme-agent)
+
+---
+
+## 📸 Application Screenshots
+
+### 1. Guided Upload & Hero Progress Stepper
+Upload a PDF or Word resume (`.pdf` / `.docx`) with instant AI extraction and step-by-step progress tracking.
+
+![HireMe Agent - Upload Resume](assets/1_upload_cv.png)
+
+### 2. Extracted Profile Verification & Career Stage Preferences
+Inspect parsed skills and detected seniority level, then select your exact career tier (`Auto-detect`, `Internship / Student`, `Junior / Fresh`, `Mid-Level`, `Senior / Lead`), target country, and remote preferences.
+
+![HireMe Agent - Profile & Search Preferences](assets/2_profile_and_preferences.png)
+
+### 3. Live Matched Opportunities & Tailored Cover Letter Workspace
+View real-time vacancies with local skill-match percentages, editable 3-paragraph cover letters, 1-click copy/download, job shortlisting, and direct Google/LinkedIn application links.
+
+![HireMe Agent - Results Dashboard](assets/3_results_dashboard.png)
 
 ---
 
@@ -94,6 +115,10 @@ sequenceDiagram
 hireme_agent/
 ├── .streamlit/
 │   └── config.toml             # Custom theme colors (Soft Blue/Teal & Slate)
+├── assets/
+│   ├── 1_upload_cv.png         # Screenshot: Resume upload & hero stepper
+│   ├── 2_profile_and_preferences.png # Screenshot: Profile verification & filters
+│   └── 3_results_dashboard.png # Screenshot: Job cards & cover letter workspace
 ├── src/
 │   ├── agents/
 │   │   ├── __init__.py
@@ -220,7 +245,8 @@ Open [http://localhost:8501](http://localhost:8501) in your browser.
 
 | Variable | Required | Description | Example / Default |
 | :--- | :---: | :--- | :--- |
-| `GROQ_API_KEY` | **Yes** | Groq API key powering `openai/gpt-oss-120b` | `gsk_...` |
+| `GROQ_API_KEY` | **Yes** | Primary Groq API key (`openai/gpt-oss-20b` / `120b`) | `gsk_...` |
+| `GEMINI_API_KEY` | Optional | Automatic backup LLM via Google AI Studio on rate limits | `AQ...` |
 | `ADZUNA_APP_ID` | **Yes** | Adzuna Developer Application ID | `70ccbf1c` |
 | `ADZUNA_APP_KEY`| **Yes** | Adzuna Developer Application Key | `243aac...` |
 | `ADZUNA_COUNTRY`| Optional | Default country code for job queries | `gb` (or `us`, `ca`, `de`, `in`) |
